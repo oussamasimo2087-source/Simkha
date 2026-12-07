@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMKHA | دار تصميم الأزياء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-white: #ffffff;
+            --bg-soft: #f8fafc;
+            --primary-blue: #1d4ed8;
+            --dark-blue: #1e3a8a;
+            --light-blue: #eff6ff;
+            --text-black: #0f172a;
+            --text-gray: #475569;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-soft);
+            color: var(--text-black);
+            padding-bottom: 90px;
+        }
+
+        /* Header - أبيض مع اسم SIMKHA بالأسود */
+        header {
+            background-color: var(--bg-white);
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .brand-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: #000000;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .log-btn {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+            padding: 35px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-size: 22px;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+
+        .cta-custom {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+        }
+
+        /* Tabs Navigation */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 10px;
+            background-color: var(--bg-white);
+            position: sticky;
+            top: 68px;
+            z-index: 90;
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 10px 16px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-white);
+            color: var(--text-gray);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        /* Container & Grid */
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .section-info {
+            background-color: var(--bg-white);
+            padding: 15px;
+            border-radius: 10px;
+            border-right: 4px solid var(--primary-blue);
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 15px;
+        }
+
+        /* Card Styling (بدون صور - يعتمد على جمالية النص) */
+        .card {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(29, 78, 216, 0.08);
+            border-color: var(--primary-blue);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .badge-free {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .badge-paid {
+            background-color: #dbeafe;
+            color: #1e3a8a;
+            border: 1px solid #93c5fd;
+        }
+
+        .badge-intl {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-black);
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 13.5px;
+            color: var(--text-gray);
+            line-height: 1.65;
+            margin-bottom: 16px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        .price-tag {
+            font-weight: 900;
+            color: var(--primary-blue);
+            font-size: 15px;
+        }
+
+        .action-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .action-btn.outline {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+        }
+
+        /* Floating Buttons (+ زر و زر التواصل) */
+        .fab-plus {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            color: white;
+            font-size: 32px;
+            border: none;
+            box-shadow: 0 6px 18px rgba(29, 78, 216, 0.4);
+            cursor: pointer;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fab-contact {
+            position: fixed;
+            bottom: 25px;
+            left: 22px;
+            background-color: #ffffff;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            padding: 12px 18px;
+            border-radius: 30px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.6);
+            z-index: 300;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--bg-white);
+            width: 100%;
+            max-width: 480px;
+            border-radius: 16px;
+            padding: 24px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: #f1f5f9;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-black);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .log-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .log-list li {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 12.5px;
+            color: var(--text-gray);
+        }
+
+        .log-time {
+            color: var(--primary-blue);
+            font-weight: 700;
+            display: block;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="brand-logo">SIMKHA</div>
+        <button class="log-btn" onclick="openModal('logModal')">
+            📋 سجل النشاط (<span id="logCount">0</span>)
+        </button>
+    </header>
+
+    <!-- الواجهة الرئيسية -->
+    <section class="hero">
+        <h1>صمّم لباسك الخاص بأدق التفاصيل</h1>
+        <p>اختر من بين 100 وصف تصميم جاهز (مجاني، مدفوع، ودولي) أو اكتب وصف الستايل واللون الذي تحلم به وسنقوم بتفصيله خصيصاً لك.</p>
+        <button class="cta-custom" onclick="openCustomModal('')">+ اكتب وصف تصميمك الخاص</button>
+    </section>
+
+    <!-- أزرار التنقل بين الأقسام -->
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="switchTab('free', this)">تصاميم مجانية (30)</button>
+        <button class="tab-btn" onclick="switchTab('paid', this)">أوصاف مدفوعة 49 DH (50)</button>
+        <button class="tab-btn" onclick="switchTab('intl', this)">موديلات دولية (20)</button>
+    </nav>
+
+    <!-- محتوى البطاقات -->
+    <main class="container">
+        <div class="section-info" id="sectionDesc">
+            استكشف 30 وصف تصميم مجاني بدون صور لإلهام إطلالتك القادمة. اختر أي وصف لنفصله لك.
+        </div>
+        <div class="grid" id="modelsGrid"></div>
+    </main>
+
+    <!-- زر (+) العائم لكتابة وصف الستايل -->
+    <button class="fab-plus" title="اطلب تصميمك الخاص" onclick="openCustomModal('')">+</button>
+
+    <!-- زر التواصل المباشر -->
+    <a href="https://wa.me/2127084030007" target="_blank" class="fab-contact" onclick="recordAction('الضغط على زر التواصل المباشر عبر واتساب')">
+        📞 تواصل معي
+    </a>
+
+    <!-- نافذة طلب تصميم خاص / شراء وصف -->
+    <div class="modal" id="customModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('customModal')">×</button>
+            <h2 style="color: var(--primary-blue); margin-bottom: 6px; font-size: 19px;">تفصيل أو طلب تصميم</h2>
+            <p style="font-size: 13px; color: var(--text-gray); margin-bottom: 16px;">أدخل تفاصيل الموديل واللون وسنستلم طلبك فوراً عبر البريد الإلكتروني.</p>
+            
+            <form onsubmit="submitDesignOrder(event)">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" id="clientName" required placeholder="أدخل اسمك...">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف (واتساب)</label>
+                    <input type="tel" id="clientPhone" required placeholder="مثال: 0600000000">
+                </div>
+                <div class="form-group">
+                    <label>اللون المطلوب</label>
+                    <input type="text" id="designColor" required placeholder="مثال: أزرق ملكي، أبيض ناصع، أسود...">
+                </div>
+                <div class="form-group">
+                    <label>وصف الستايل والموديل بالتفصيل</label>
+                    <textarea id="designDesc" rows="4" required placeholder="اكتب وصف القصة، نوع القماش، التفاصيل..."></textarea>
+                </div>
+                <button type="submit" class="action-btn" style="width: 100%; padding: 12px; font-size: 15px;">
+                    إرسال الوصف إلى Gmail ✉️
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة سجل نشاط المستخدم -->
+    <div class="modal" id="logModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('logModal')">×</button>
+            <h2 style="color: var(--text-black); font-size: 18px;">سجل تحركاتك في SIMKHA</h2>
+            <p style="font-size: 12px; color: var(--text-gray); margin-top: 4px;">يتم حفظ كل خطوة تقوم بها هنا تلقائياً.</p>
+            <ul class="log-list" id="logList"></ul>
+            <button onclick="clearLogs()" style="margin-top: 15px; background: #fee2e2; color: #b91c1c; border: none; padding: 8px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;">مسح السجل</button>
+        </div>
+    </div>
+
+    <script>
+        // ضع بريدك الإلكتروني الحقيقي هنا لاستقبال الطلبات عليه
+        const MY_EMAIL = "oussamasimo2087@gmail.com";
+
+        // توليد بيانات الموديلات (30 مجاني + 50 مدفوع + 20 دولي)
+        const freeTemplates = [
+            { title: "قندورة كتان صيفية", desc: "قصة مستقيمة مريحة من الكتان الأبيض الطبيعي مع ياقة دائرية مفتوحة وأزرار مخفية." },
+            { title: "قميص أوفر سايز عصري", desc: "تصميم فضفاض بأكمام واسعة وأكتاف منسدلة، مثالي للإطلالات الكاجوال اليومية." },
+            { title: "فستان ميدي بكسرات", desc: "خصر محدد بحزام قماشي رفيع وتنورة تنسدل بكسرات ناعمة حتى منتصف الساق." },
+            { title: "طقم رياضي مخملي", desc: "سويت شيرت بسحاب نصفي مع بنطلون بقصة مريحة وخطوط جانبية أنيقة." },
+            { title: "جاكيت بليزر خفيف", desc: "قصة كلاسيكية بدون أزرار مع طية صدر رفيعة وجيوب جانبية مخفية." },
+            { title: "عباية يومية عملية", desc: "قصة كلوش خفيفة من قماش الكريب الانسيابي مع أكمام ضيقة عند المعصم." }
+        ];
+
+        const paidTemplates = [
+            { title: "طقم بدلة رسمية ملكية", desc: "تفصيل دقيق بأكتاف محددة وقصة خصر منحوتة مع بنطلون بقصة سيجار وبطانة داخلية فاخرة." },
+            { title: "قفطان عصري بلمسة هندسية", desc: "دمج بين القصة المغربية الأصيلة وخطوط حديثة عند الصدر مع تطريز يدوي ناعم باللون الأزرق." },
+            { title: "فستان سهرة درابيه", desc: "قصة ملفوفة عند الخصر مع ثنيات يدوية متقنة وفتحة جانبية أنيقة وانسيابية عالية." },
+            { title: "معطف ترنش شتوي فاخر", desc: "صف مزدوج من الأزرار، حزام خصر عريض، وياقة كبيرة قابلة للطي لحماية وأناقة مضاعفة." },
+            { title: "جلابة مخزنية مطورة", desc: "قصة واسعة ملكية بقب متوسط الحجم وضفيرة رقيقة متناسقة مع لون القماش الأساسي." }
+        ];
+
+        const intlTemplates = [
+            { title: "ستايل باريسي (Parisian Chic)", desc: "بلوزة حريرية بياقة فيونكة مع تنورة عالية الخصر بقصة A-Line تعكس أناقة شوارع باريس." },
+            { title: "ستايل ميلانو (Milan Tailoring)", desc: "بدلة إيطالية بقصة حادة، طية صدر عريضة، وتفاصيل خياطة ظاهرة على الحواف." },
+            { title: "ستايل طوكيو (Tokyo Minimalist)", desc: "تصميم غير متماثل (Asymmetric) بطبقات هندسية واسعة وياقة مرتفعة بأسلوب ياباني حديث." },
+            { title: "ستايل نيويورك (NYC Street Luxe)", desc: "هودي ثقيل بقصة بوكسي مع معطف طويل مفتوح لإطلالة تجمع بين الفخامة والجرأة." }
+        ];
+
+        const modelsData = { free: [], paid: [], intl: [] };
+
+        // تعبئة 30 مجاني
+        for (let i = 1; i <= 30; i++) {
+            const base = freeTemplates[(i - 1) % freeTemplates.length];
+            modelsData.free.push({
+                id: `FREE-${i}`,
+                title: `${base.title} #${i}`,
+                desc: `${base.desc} (نموذج مجاني قابل للتعديل حسب مقاسك ولونك المفضل).`,
+                price: "مجاني"
+            });
+        }
+
+        // تعبئة 50 مدفوع بـ 49DH
+        for (let i = 1; i <= 50; i++) {
+            const base = paidTemplates[(i - 1) % paidTemplates.length];
+            modelsData.paid.push({
+                id: `PRO-${i}`,
+                title: `${base.title} - إصدار ${i}`,
+                desc: `${base.desc} يشمل الباترون الكامل وتحديد نوعية القماش والخياطة الدقيقة.`,
+                price: "49 DH"
+            });
+        }
+
+        // تعبئة 20 دولي
+        for (let i = 1; i <= 20; i++) {
+            const base = intlTemplates[(i - 1) % intlTemplates.length];
+            modelsData.intl.push({
+                id: `INTL-${i}`,
+                title: `${base.title} #${i}`,
+                desc: `${base.desc} مستوحى من أسابيع الموضة العالمية ومكيف ليناسب ذوقك الخاص.`,
+                price: "عالمي"
+            });
+        }
+
+        let currentTab = 'free';
+
+        function renderModels(tab) {
+            const grid = document.getElementById('modelsGrid');
+            const descBox = document.getElementById('sectionDesc');
+            grid.innerHTML = '';
+
+            if (tab === 'free') {
+                descBox.innerText = "30 وصف تصميم مجاني بدون صور: تصفح الأفكار واختر أي وصف لنقوم بتفصيله لك.";
+            } else if (tab === 'paid') {
+                descBox.innerText = "50 وصف تصميم حصري مدفوع (49 DH للوصف): أوصاف احترافية دقيقة جاهزة للتنفيذ الفوري.";
+            } else {
+                descBox.innerText = "20 وصف لموديلات دولية: تصاميم مستوحاة من عواصم الموضة العالمية.";
+            }
+
+            modelsData[tab].forEach(item => {
+                const badgeClass = tab === 'free' ? 'badge-free' : (tab === 'paid' ? 'badge-paid' : 'badge-intl');
+                const btnText = tab === 'paid' ? 'شراء الوصف (49 DH)' : 'اختيار هذا الوصف';
+                
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div>
+                        <div class="card-header">
+                            <span class="badge ${badgeClass}">${item.id}</span>
+                            <span class="price-tag">${item.price}</span>
+                        </div>
+                        <h3 class="card-title">${item.title}</h3>
+                        <p class="card-desc">${item.desc}</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="action-btn ${tab === 'free' ? 'outline' : ''}" style="width:100%" 
+                            onclick="selectModel('${item.title}', '${item.desc}', '${item.price}')">
+                            ${btnText}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function switchTab(tab, btnElement) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            renderModels(tab);
+            recordAction(`تصفح قسم: ${btnElement.innerText}`);
+        }
+
+        function selectModel(title, desc, price) {
+            recordAction(`اختيار موديل: ${title} (${price})`);
+            openCustomModal(`طلب الموديل: ${title}\nالتفاصيل: ${desc}\nالسعر: ${price}`);
+        }
+
+        function openCustomModal(prefillText) {
+            document.getElementById('designDesc').value = prefillText;
+            document.getElementById('customModal').classList.add('open');
+            if (!prefillText) recordAction("فتح نافذة كتابة وصف تصميم خاص (+)");
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+            if (id === 'logModal') renderLogs();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        // إرسال الطلب إلى Gmail
+        function submitDesignOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const color = document.getElementById('designColor').value;
+            const desc = document.getElementById('designDesc').value;
+
+            recordAction(`إرسال طلب تصميم جديد باسم (${name}) - اللون: ${color}`);
+
+            const subject = encodeURIComponent(`طلب تصميم جديد من موقع SIMKHA - ${name}`);
+            const body = encodeURIComponent(
+                `مرحباً SIMKHA، لدي طلب تصميم جديد:\n\n` +
+                `• الاسم: ${name}\n` +
+                `• رقم الهاتف: ${phone}\n` +
+                `• اللون المطلوب: ${color}\n` +
+                `• وصف الموديل والستايل:\n${desc}\n`
+            );
+
+            closeModal('customModal');
+            // فتح تطبيق Gmail لإرسال الرسالة مباشرة
+            window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+        }
+
+        // نظام تسجيل تحركات المستخدم (Local Storage)
+        function recordAction(actionText) {
+            let logs = JSON.parse(localStorage.getItem('simkha_logs') || '[]');
+            const now = new Date().toLocaleTimeString('ar-MA', { hour: '2-digit', minute: '2-digit' });
+            logs.unshift({ time: now, text: actionText });
+            localStorage.setItem('simkha_logs', JSON.stringify(logs));
+            updateLogCount();
+        }
+
+        function updateLogCount() {
+            let logs = JSON.parse(localStorage.getItem('simkha_logs') || '[]');
+            document.getElementById('logCount').innerText = logs.length;
+        }
+
+        function renderLogs() {
+            const list = document.getElementById('logList');
+            let logs = JSON.parse(localStorage.getItem('simkha_logs') || '[]');
+            if (logs.length === 0) {
+                list.innerHTML = '<li>لا توجد حركات مسجلة بعد.</li>';
+                return;
+            }
+            list.innerHTML = logs.map(l => `<li><span class="log-time">${l.time}</span>${l.text}</li>`).join('');
+        }
+
+        function clearLogs() {
+            localStorage.removeItem('simkha_logs');
+            updateLogCount();
+            renderLogs();
+        }
+
+        // تشغيل الموقع
+        renderModels('free');
+        updateLogCount();
+        recordAction("دخول الزائر إلى موقع SIMKHA");
+    </script>
+</body>
+</html>
